@@ -1,0 +1,74 @@
+{
+  "schema_version": 2,
+  "analysis": {
+    "prompt_hash": "aad1b9eb44b8d38d2bb92a30d9806c85710edad91159543012d0d3a0c686372a",
+    "fragments": {
+      "com.github.haexmas.atoms.ast-grep/ast-grep-structural-search": "85cd088a17a0770d4ad28dafd35a093120156ce737c750b1d06aff361642e034",
+      "com.github.haexmas.atoms.coding-guideline-go/go": "d97de80475a7b2ab25ecf20ed9dd3beb3ecc2c49fea3f7a806164e536bd6a438",
+      "com.github.haexmas.atoms.coding-guideline-go/go-testing": "88d926fefec42cfba124cfb90b61041c8f7db8f3d685faa2fbe28098a677c627",
+      "com.github.haexmas.atoms.coding-guideline-javascript-typescript/javascript-typescript": "9106a6ef6c9f0a12f5b781fee5d0f808f5f3fdb66f8f4ba100674e1a97bfebfa",
+      "com.github.haexmas.atoms.coding-guideline-javascript-typescript/javascript-typescript-testing": "f1c0566276c3f2420bbf4790e16e80a2167a36c2e877ac103a80c76002ee6b23",
+      "com.github.haexmas.atoms.general-coding/general-coding": "84bdc8a6fc61e65cba0de9b8fd1ae5a9fbdb43cf18dde2ffee7e24381fc6b9e2",
+      "com.github.haexmas.atoms.git-workflow/conventional-commit-messages": "1a7806e6df198e2fcb750341b41013e6d8fc31c6f4850b3def1f71dac737efc2",
+      "com.github.haexmas.atoms.git-workflow/merge-strategy-no-squash": "b8255b2882a63f58218ec02837a769e93d8bab805f558c277d1167076162498d",
+      "com.github.haexmas.atoms.git-workflow/pr-required-for-main": "578cd17e27834208202bddf5158a3d10f9e2f872d3cc206fdd85d731854dd46a",
+      "com.github.haexmas.atoms.graphify-first-authoring/graphify-context-map": "d67c5cbe9adc0cc9c4e11e0aa574020c93c162e61bc3beb2595952384f63286b",
+      "com.github.haexmas.atoms.graphify-first-authoring/graphify-first-authoring": "3736fb52d0c2b1987034ff5d27e0b5aee287f0e3ffcbd79ef745972eecafd6ec",
+      "com.github.haexmas.atoms.harness-governance/constitution-enforcement-tooling": "e992f6dba04314942929ebd157d53c0708ce92012b0a77d1c80159da28ca62ec",
+      "com.github.haexmas.atoms.harness-governance/constitution-supersedes-spec-preferences": "86fa12b8463d14391a22b6bc55630b609bde24425cd6126154c07693c3931544",
+      "com.github.haexmas.atoms.harness-governance/cross-repo-refs-pin-immutable-revisions": "b606f655c3175223825642f003fc83f62186b53b258658f02338f0ab63cf5fde",
+      "com.github.haexmas.atoms.harness-governance/external-sources-opt-in-per-project": "e3616dcbaf75f02355bf88ddaa766fc8a2c9dfa2ab3910173d73f773d8edfcb9",
+      "com.github.haexmas.atoms.harness-governance/self-modifying-instructions-review-gated": "bd86fedb42759cf49a085ddecaa903555bdc10040a9a6f8502284e2eafc56b78",
+      "com.github.haexmas.atoms.harness-governance/speckit-workflow-adherence": "717b7fdf3cd530a06c893deb2cf99eabb52b04ab485e22abb78111f6a7670800",
+      "com.github.haexmas.atoms.ponytail/ponytail": "141aff8ea5c515e4ddd5f9b80cc5fd6d4c90dbb5e40229a20e6a06ad796281ad",
+      "com.github.haexmas.atoms.repo-safety/no-concealment-in-agent-output": "87409e67d8cdc4f50dab8d90df8e983a8f5a7cfe4ec0a9fbdd9d98c2d4e18d76",
+      "com.github.haexmas.atoms.repo-safety/no-local-absolute-paths": "ce3ab6c8137777a3700c39bf37e10b77d10253deba8d22bdcd60d7450d3ab00c",
+      "com.github.haexmas.atoms.repo-safety/no-secrets-in-git": "243bf4ce588529657c693eba43bc26a7741eae2df2154949d51000255da5180b",
+      "com.github.haexmas.atoms.spaex-constitution/amendment-mirrors-fragment-in-same-commit": "57cc6569cfca18d43c4fbe7c97524085625d37a3f02de049d3a6e763f79b21c5",
+      "com.github.haexmas.atoms.spaex-constitution/amendment-procedure-requires-single-commit": "3ba58af8e79c075b7ee10fd03c0077d261f38981d7aa9449592b3382bbaf7cb3",
+      "com.github.haexmas.atoms.spaex-constitution/device-independent-project-identity": "d07aa4bec2131f2782922f4ac5433009355c226b486cf1cdf044fac3909fca6d",
+      "com.github.haexmas.atoms.spaex-constitution/phasing-discipline": "b9c2e35cd6fd9cb5692b4edf91aa3865d78c83a04d27ebf998e24729a6e18971",
+      "com.github.haexmas.atoms.spaex-constitution/version-bump-rules-follow-semver": "34bc8e69c3839756c503053f6ac39d3adb427937bc7eadb628c16f87a273e594"
+    }
+  },
+  "open": [
+    {
+      "kind": "duplicate",
+      "summary": "Both passages tell the agent to run `go test ./...` for the module and to add `-race` for concurrent code.",
+      "passages": [
+        {
+          "scoped_id": "com.github.haexmas.atoms.coding-guideline-go/go",
+          "text_hash": "fec35be83295e7d0f6faf687f1e7af314cbf1acbf8324bfb109d0524e1d4e7f1",
+          "text": "- Before handing off a change, verify that `gofmt -l .` prints no files, then\n  run `go vet ./...` and `go test ./...` when the project supports those\n  commands. Add `-race` for code with concurrency. Run `golangci-lint run` and\n  `govulncheck ./...` when the project configures them, and follow documented\n  command variants when they differ."
+        },
+        {
+          "scoped_id": "com.github.haexmas.atoms.coding-guideline-go/go-testing",
+          "text_hash": "e64f228b297aceaf1fed6503ea3f41cb38790bda42d7c44ed0af63157848c6f5",
+          "text": "- Run `go test ./...` for the complete module as appropriate, with `-race`\n  for concurrent code. Use `-count=1` to bypass the test cache when a result\n  may depend on external state, and follow project-specific tags, build\n  constraints, and test-runner requirements too."
+        }
+      ]
+    },
+    {
+      "kind": "duplicate",
+      "summary": "All three passages give nearly the same instruction: test observable behavior and important failure paths instead of private implementation details, so a test fails on a real regression.",
+      "passages": [
+        {
+          "scoped_id": "com.github.haexmas.atoms.coding-guideline-go/go-testing",
+          "text_hash": "53675a667dc05da4dc13e70ff18cc4dd0c3041b90b1ffc26a9bec8a134d9e275",
+          "text": "- Test behavior and contracts, including important failure paths, rather than\n  mirroring private implementation details. A test should fail when the\n  promised behavior regresses."
+        },
+        {
+          "scoped_id": "com.github.haexmas.atoms.coding-guideline-javascript-typescript/javascript-typescript-testing",
+          "text_hash": "237398bdef10e44624fc1c104f6f542198af90e80cbbc4600da1d8a58f4b3c2b",
+          "text": "- Test observable behavior and public contracts, not the exact arrangement of\n  private functions or implementation details. A refactor that preserves the\n  contract should not require rewriting the test suite."
+        },
+        {
+          "scoped_id": "com.github.haexmas.atoms.general-coding/general-coding",
+          "text_hash": "7a1a0eeaac59bc038091024ce18548618623c02b59b90c1111d5e43808366c25",
+          "text": "- Add or update tests with behavior changes. Test observable behavior and\n  important failure modes, not private implementation details. A test is\n  useful only when it can fail for a real regression."
+        }
+      ]
+    }
+  ],
+  "decisions": {}
+}
